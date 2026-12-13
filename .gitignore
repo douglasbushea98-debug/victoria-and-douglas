@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+*.log
+*.zip
+*.done
+rsvp-backend/*.csv
+!rsvp-backend/sample-zola-export.csv
+*.before-*
+*.v2-before-times
+/data/
+edit_layout.py

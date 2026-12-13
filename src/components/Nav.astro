@@ -1,0 +1,113 @@
+---
+const links = [
+  { href: '#story', label: 'Our Story' },
+  { href: '#details', label: 'Details' },
+  { href: '#venue', label: 'Venue' },
+  { href: '#travel', label: 'Travel' },
+  { href: '#attire', label: 'Attire' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#registry', label: 'Registry' },
+];
+---
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-gold/25 bg-cream/85 backdrop-blur-md shadow-[0_6px_20px_-16px_rgba(74,14,26,0.35)] transition-colors duration-500">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
+    <a href="#top" class="flex min-h-11 items-center gap-2 text-oxblood" aria-label="Victoria and Douglas, back to top">
+      <span class="script text-[1.9rem] leading-none text-wine">V</span>
+      <span class="font-display text-sm tracking-[0.2em] text-bronze">&amp;</span>
+      <span class="script text-[1.9rem] leading-none text-wine">D</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="eyebrow inline-flex min-h-11 items-center px-3 text-[0.72rem] text-oxblood transition-colors hover:text-wine">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <a href="#rsvp" class="btn btn-gold !min-h-11 !px-5 !text-[0.72rem]">RSVP</a>
+      <button
+        id="nav-toggle"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/70 text-oxblood lg:hidden"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+        aria-label="Open menu"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path class="nav-line-1" d="M4 7h16" />
+          <path class="nav-line-2" d="M6 12h12" />
+          <path class="nav-line-3" d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="nav-drawer"
+    class="fixed inset-x-0 top-16 bottom-0 hidden h-[calc(100dvh-4rem)] overflow-y-auto bg-cream lg:hidden"
+    hidden
+  >
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_10%,rgba(240,205,190,0.45),transparent_75%)]"></div>
+    <ul class="relative flex flex-col items-center gap-1 px-6 pb-10 pt-8 text-center">
+      {links.map((l) => (
+        <li class="w-full">
+          <a href={l.href} class="drawer-link flex min-h-12 w-full items-center justify-center font-display text-2xl text-oxblood transition-colors hover:text-wine">
+            {l.label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-6">
+        <a href="#rsvp" class="btn btn-gold">RSVP</a>
+      </li>
+      <li class="mt-4 eyebrow text-wine">Kindly reply by September 30, 2027</li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const drawer = document.getElementById('nav-drawer');
+  if (toggle && drawer) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      drawer.hidden = !open;
+      drawer.classList.toggle('hidden', !open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      toggle.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .nav-line-1,
+  .nav-line-2,
+  .nav-line-3 {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: 12px 12px;
+  }
+  :global(.is-open) .nav-line-1 {
+    transform: translateY(5px) rotate(45deg);
+  }
+  :global(.is-open) .nav-line-2 {
+    opacity: 0;
+  }
+  :global(.is-open) .nav-line-3 {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+</style>

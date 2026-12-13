@@ -1,0 +1,21 @@
+---
+// A small symmetric filigree ornament, drawn around (0,0). Width ~120, height ~24.
+interface Props {
+  x?: number;
+  y?: number;
+  scale?: number;
+  rotate?: number;
+}
+const { x = 0, y = 0, scale = 1, rotate = 0 } = Astro.props;
+const half = 'M-7 0 C-12 -7 -22 -8 -27 -2 C-31 3 -26 9 -20 6 C-16 4 -17 -1 -21 -1 M-27 -2 C-34 -10 -46 -10 -52 -3 M-27 -2 C-36 4 -48 5 -56 0 M-52 -3 C-55 -6 -58 -4 -60 -1';
+const leaf = 'M-36 -8 C-38 -14 -34 -18 -30 -17 C-31 -13 -33 -10 -36 -8 Z';
+---
+<g transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path d={half} stroke-width="1" />
+  <path d={half} stroke-width="1" transform="scale(-1 1)" />
+  <path d={leaf} fill="currentColor" stroke="none" opacity="0.85" />
+  <path d={leaf} fill="currentColor" stroke="none" opacity="0.85" transform="scale(-1 1)" />
+  <path d="M0 -6 L4 0 L0 6 L-4 0 Z" fill="currentColor" stroke="none" />
+  <circle cx="0" cy="-11" r="1.4" fill="currentColor" stroke="none" />
+  <circle cx="0" cy="11" r="1.4" fill="currentColor" stroke="none" />
+</g>

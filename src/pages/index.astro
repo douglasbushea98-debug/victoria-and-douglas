@@ -1,0 +1,541 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Divider from '../components/Divider.astro';
+import CameoFrame from '../components/CameoFrame.astro';
+import Sprig from '../components/Sprig.astro';
+import Facade from '../components/Facade.astro';
+import Flourish from '../components/Flourish.astro';
+import { faq } from '../data/faq';
+import { REGISTRY_URL, RSVP_DEADLINE } from '../config';
+import hero from '../assets/hero.jpg';
+import victoriaBaby from '../assets/victoria-baby.jpg';
+import douglasBaby from '../assets/douglas-baby.jpg';
+
+const MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=The+Cocoplum+Woman%27s+Club+1375+Sunset+Drive+Coral+Gables+FL+33143';
+const WEDDING_ISO = '2027-12-03T17:30:00-05:00';
+
+const schedule = [
+  {
+    time: '5:00 PM',
+    title: 'Arrival',
+    text: 'Please arrive around 5:00 PM to find parking and get seated.',
+  },
+  {
+    time: '5:30 PM',
+    title: 'Ceremony',
+    text: 'The ceremony begins promptly. Guests arriving after 5:30 PM will be warmly welcomed at cocktail hour instead of being seated.',
+  },
+  {
+    time: '6:00 to 7:00 PM',
+    title: 'Cocktail Hour',
+    text: 'Immediately following the ceremony.',
+  },
+  {
+    time: '7:00 PM until late',
+    title: 'Reception',
+    text: 'Celebrating together at The Cocoplum Woman’s Club.',
+  },
+];
+
+const welcomeSwatches = [
+  { name: 'Burgundy', color: '#6B1A28' },
+  { name: 'Emerald', color: '#1E5A40' },
+  { name: 'Olive', color: '#556B2F' },
+  { name: 'Black', color: '#0B0B0C' },
+  { name: 'Navy', color: '#1B2445' },
+  { name: 'Plum', color: '#4B2142' },
+];
+const avoidSwatches = [
+  { name: 'White', color: '#FFFFFF' },
+  { name: 'Ivory', color: '#F6EFDF' },
+  { name: 'Cream', color: '#F1E3C4' },
+  { name: 'Champagne', color: '#E7D2A8' },
+  { name: 'Light pastels', color: 'linear-gradient(135deg, #F6D7DF 0%, #DDE7F5 50%, #E1F2DF 100%)' },
+];
+
+const countdownUnits = [
+  { key: 'days', label: 'Days' },
+  { key: 'hours', label: 'Hours' },
+  { key: 'minutes', label: 'Minutes' },
+  { key: 'seconds', label: 'Seconds' },
+];
+---
+<Layout>
+  <Nav />
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="surface-cream grain on-ivory relative overflow-hidden pb-20 pt-20 sm:pt-28 lg:pb-28 lg:pt-32" aria-labelledby="hero-title">
+      <div class="candle-glow left-1/2 top-[18%] h-[28rem] w-[28rem] -translate-x-1/2 lg:left-[70%]" aria-hidden="true"></div>
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div class="order-2 text-center lg:order-1">
+          <p class="eyebrow text-wine" data-hero>The wedding of</p>
+          <h1 id="hero-title" class="mt-4" data-hero>
+            <span class="script block text-[3.6rem] text-oxblood sm:text-[5rem] lg:text-[5.6rem]">Victoria</span>
+            <span class="script -my-2 block text-[2.4rem] text-bronze sm:text-[3rem]">&amp;</span>
+            <span class="script block text-[3.6rem] text-oxblood sm:text-[5rem] lg:text-[5.6rem]">Douglas</span>
+          </h1>
+          <p class="mt-4 font-display text-xl italic text-nightwine/90 sm:text-2xl" data-hero>are getting married</p>
+          <div class="my-7" data-hero><Divider /></div>
+          <p class="font-display text-2xl font-medium tracking-wide text-oxblood sm:text-3xl" data-hero>
+            <time datetime={WEDDING_ISO}>Friday, December 3, 2027</time>
+          </p>
+          <p class="eyebrow mt-3 text-wine" data-hero>Coral Gables, Florida</p>
+
+          <div class="mt-9" data-hero>
+            <p class="eyebrow mb-4 text-nightwine/80" id="countdown-label">Counting down to “I do”</p>
+            <div
+              id="countdown"
+              class="mx-auto grid max-w-md grid-cols-4 gap-2 sm:gap-3"
+              data-target={WEDDING_ISO}
+              role="timer"
+              aria-labelledby="countdown-label"
+            >
+              {countdownUnits.map((u) => (
+                <div class="countdown-tile rounded-t-full px-1 pb-3 pt-5 text-center sm:pt-6">
+                  <span class="block font-display text-3xl font-medium tabular-nums text-oxblood sm:text-4xl" data-unit={u.key}>
+                    --
+                  </span>
+                  <span class="eyebrow mt-1 block text-[0.62rem] tracking-[0.2em] text-wine sm:text-[0.7rem]">{u.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" data-hero>
+            <a href="#rsvp" class="btn btn-gold w-full max-w-xs sm:w-auto">RSVP</a>
+            <a href="#details" class="btn btn-outline-wine w-full max-w-xs sm:w-auto">The Details</a>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2" data-hero-frame>
+          <CameoFrame class="max-w-[16.5rem] sm:max-w-[22rem] lg:max-w-[27rem]">
+            <Image
+              src={hero}
+              alt="Douglas kisses Victoria on the forehead as she smiles with her eyes closed, on a grey, windswept beach"
+              widths={[420, 640, 900, 1200]}
+              sizes="(min-width: 1024px) 310px, (min-width: 640px) 252px, 190px"
+              loading="eager"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+              style="object-position: 60% 40%;"
+            />
+          </CameoFrame>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WELCOME ============ -->
+    <section id="welcome" class="surface-ivory grain on-ivory py-20 sm:py-28" aria-labelledby="welcome-title">
+      <div class="mx-auto max-w-2xl px-6 text-center" data-reveal-group>
+        <Sprig variant="olive" class="mx-auto h-10 w-36 text-olive" />
+        <p class="eyebrow mt-6 text-wine" data-reveal>Welcome</p>
+        <h2 id="welcome-title" class="script mt-3 text-[3.2rem] text-oxblood sm:text-[4rem]" data-reveal>Dear friends &amp; family</h2>
+        <div class="mt-6 space-y-5 text-lg text-nightwine/90 sm:text-xl" data-reveal>
+          <p>
+            We are so happy you are here. Our wedding day would not feel complete without the people we love most, and we
+            cannot wait to share an evening of love, good company and celebration with you.
+          </p>
+          <p>
+            On this site you will find everything you need for the day: the schedule, the venue, travel notes, what to wear
+            and answers to a few common questions. We will keep it updated as the details come together.
+          </p>
+        </div>
+        <p class="font-display mt-8 text-xl italic text-oxblood" data-reveal>With love, Victoria &amp; Douglas</p>
+        <div class="mt-10" data-reveal><Divider class="text-gold" /></div>
+        <p class="eyebrow mt-8 text-oxblood" data-reveal>Kindly RSVP by September 30, 2027</p>
+        <div class="mt-6" data-reveal>
+          <a href="#rsvp" class="btn btn-wine">RSVP Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OUR STORY ============ -->
+    <section id="story" class="surface-blush grain on-ivory overflow-hidden py-20 sm:py-28" aria-labelledby="story-title">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="text-center" data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>Our Story</p>
+          <h2 id="story-title" class="section-title mt-3 text-oxblood" data-reveal>How it all began</h2>
+          <div class="mt-6" data-reveal><Divider /></div>
+          <p class="mx-auto mt-6 max-w-xl text-balance font-display text-xl italic leading-snug text-oxblood sm:text-2xl" data-reveal>
+            Long before Sushi Maki, two little souls were already on their way to each other.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 items-center gap-x-5 gap-y-8 md:grid-cols-[1fr_2fr_1fr] md:gap-8 lg:gap-10" data-reveal-group>
+          <figure class="mx-auto w-full max-w-[14rem]" data-reveal>
+            <div class="relative aspect-[3/4] rounded-t-full border border-gold/60 p-2">
+              <div class="h-full w-full overflow-hidden rounded-t-full border border-gold/30 bg-[#fdfaf4]">
+                <Image
+                  src={victoriaBaby}
+                  alt="Victoria as a little girl"
+                  width={800}
+                  widths={[400, 800]}
+                  sizes="(min-width: 768px) 14rem, 45vw"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-full w-full rounded-t-full object-cover"
+                  style="object-position: 50% 30%;"
+                />
+              </div>
+            </div>
+            <figcaption class="script mt-3 text-center text-[1.75rem] text-oxblood sm:text-[2rem]">Little Victoria</figcaption>
+          </figure>
+
+          <div class="card-stock relative order-first col-span-2 rounded-sm px-6 py-10 text-left sm:px-10 sm:py-12 md:order-none md:col-span-1" data-reveal>
+            <div class="story-chapters mx-auto max-w-prose space-y-8 text-nightwine/90">
+              <div>
+                <p class="eyebrow text-center text-[0.68rem] text-wine">Sushi Maki</p>
+                <p class="mt-3 leading-relaxed">
+                  It started at Sushi Maki, where two coworkers quickly became friends. After our shifts we'd drive all over Miami, talking and laughing until four in the morning more nights than we'd like to admit. Somewhere along those late-night drives, friends became something more.
+                </p>
+              </div>
+              <svg viewBox="-64 -16 128 32" class="mx-auto h-4 w-16 text-gold/80" aria-hidden="true" focusable="false"><Flourish /></svg>
+              <div>
+                <p class="eyebrow text-center text-[0.68rem] text-wine">The Biltmore</p>
+                <p class="mt-3 leading-relaxed">
+                  Before long, we followed each other to the Biltmore Hotel, and our love kept growing there. We knew very early on that we wanted to marry each other.
+                </p>
+              </div>
+              <svg viewBox="-64 -16 128 32" class="mx-auto h-4 w-16 text-gold/80" aria-hidden="true" focusable="false"><Flourish /></svg>
+              <div>
+                <p class="eyebrow text-center text-[0.68rem] text-wine">La Push &middot; September 2026</p>
+                <p class="mt-3 leading-relaxed">
+                  In September 2026, on the wild shore of La Push Beach in Washington State, Douglas got down on one knee. As Victoria screamed <q class="story-quote">No way!</q> again and again, he asked, <q class="story-quote">Do you wanna?</q> Victoria laughed, <q class="story-quote">You have to ask me, stupid!</q> So he lovingly asked, <q class="story-quote">Will you marry me?</q> And of course, she said yes.
+                </p>
+              </div>
+            </div>
+            <svg viewBox="-64 -16 128 32" class="mx-auto mt-8 h-6 w-24 text-gold" aria-hidden="true" focusable="false"><Flourish /></svg>
+          </div>
+
+          <figure class="mx-auto w-full max-w-[14rem]" data-reveal>
+            <div class="relative aspect-[3/4] rounded-t-full border border-gold/60 p-2">
+              <div class="h-full w-full overflow-hidden rounded-t-full border border-gold/30 bg-[#fdfaf4]">
+                <Image
+                  src={douglasBaby}
+                  alt="Douglas as a toddler"
+                  width={800}
+                  widths={[400, 800]}
+                  sizes="(min-width: 768px) 14rem, 45vw"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-full w-full rounded-t-full object-cover"
+                  style="object-position: 50% 40%;"
+                />
+              </div>
+            </div>
+            <figcaption class="script mt-3 text-center text-[1.75rem] text-oxblood sm:text-[2rem]">Little Douglas</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETAILS / SCHEDULE ============ -->
+    <section id="details" class="surface-ivory grain on-ivory py-20 sm:py-28" aria-labelledby="details-title">
+      <div class="mx-auto max-w-3xl px-6">
+        <div class="text-center" data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>The Details</p>
+          <h2 id="details-title" class="section-title mt-3 text-oxblood" data-reveal>Order of the evening</h2>
+          <p class="font-display mt-3 text-xl italic text-nightwine/85" data-reveal>Friday, December 3, 2027</p>
+          <div class="mt-6" data-reveal><Divider class="text-gold" /></div>
+        </div>
+
+        <ol class="relative mt-12 space-y-10 sm:mt-14" data-reveal-group>
+          <span class="absolute bottom-3 left-[1.15rem] top-3 w-px bg-gradient-to-b from-gold/0 via-gold to-gold/0 sm:left-1/2" aria-hidden="true"></span>
+          {schedule.map((item) => (
+            <li class="relative grid grid-cols-[2.5rem_1fr] gap-4 sm:grid-cols-[1fr_2.5rem_1fr] sm:gap-6" data-reveal>
+              <Fragment set:html={item.todo ? `<!-- ${item.todo} -->` : ''} />
+              <div class="hidden text-right sm:order-1 sm:block">
+                <p class={`font-display text-2xl font-medium ${item.todo ? 'italic text-wine' : 'text-oxblood'}`}>{item.time}</p>
+              </div>
+              <div class="flex justify-center pt-1 sm:order-2">
+                <span class="relative flex h-9 w-9 items-center justify-center rounded-full border border-gold bg-ivory text-wine shadow-[0_0_0_4px_var(--color-ivory)]" aria-hidden="true">
+                  <span class="h-2 w-2 rotate-45 bg-wine"></span>
+                </span>
+              </div>
+              <div class="sm:order-3">
+                <p class={`font-display text-xl font-medium sm:hidden ${item.todo ? 'italic text-wine' : 'text-oxblood'}`}>{item.time}</p>
+                <h3 class="eyebrow mt-1 text-[0.85rem] text-nightwine sm:mt-1.5">{item.title}</h3>
+                <p class="mt-2 text-nightwine/85">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p class="mx-auto mt-14 max-w-xl text-center text-nightwine/85" data-reveal>
+          The ceremony and reception will both be held at The Cocoplum Woman’s Club, so there is no need to travel
+          between locations.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section id="venue" class="surface-cream grain on-ivory overflow-hidden py-20 sm:py-28" aria-labelledby="venue-title">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="text-center" data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>The Venue</p>
+          <h2 id="venue-title" class="section-title mt-3 text-oxblood" data-reveal>The Cocoplum Woman’s Club</h2>
+          <div class="mt-6" data-reveal><Divider class="text-gold" /></div>
+        </div>
+
+        <div class="mt-12 grid items-center gap-12 lg:grid-cols-2" data-reveal-group>
+          <div class="relative" data-reveal>
+            <div class="frame-gold rounded-t-[12rem] px-5 pb-6 pt-12 sm:px-10">
+              <Facade class="mx-auto w-full max-w-md text-gold" />
+              <p class="eyebrow mt-4 text-center text-[0.68rem] text-wine">Est. 1926 · Coral Gables</p>
+            </div>
+          </div>
+
+          <div class="text-center lg:text-left" data-reveal>
+            <p class="text-lg text-nightwine/90 sm:text-xl">
+              Our ceremony and reception will both take place at The Cocoplum Woman’s Club, a historic 1926 Mediterranean
+              Revival landmark in Coral Gables, with its red tile roof and a lovely courtyard.
+            </p>
+
+            <address class="mt-8 not-italic">
+              <span class="eyebrow block text-wine">Address</span>
+              <span class="mt-2 block font-display text-2xl text-oxblood">1375 Sunset Drive</span>
+              <span class="block font-display text-2xl text-oxblood">Coral Gables, FL 33143</span>
+            </address>
+
+            <a href={MAP_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-8">
+              Get Directions<span class="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
+
+            <div class="mt-10 border-t border-gold/35 pt-8">
+              <h3 class="eyebrow text-wine">Parking</h3>
+              <ul class="mx-auto mt-4 max-w-md space-y-3 text-left text-nightwine/90 lg:mx-0">
+                <li class="flex gap-3"><span class="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>Parking is available in front of the building.</li>
+                <li class="flex gap-3"><span class="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>Street parking along the sides of the club.</li>
+                <li class="flex gap-3"><span class="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>You are also welcome to park at the church right next door.</li>
+              </ul>
+              <p class="mt-5 font-display text-lg italic text-nightwine/85">We recommend arriving a little early to grab a spot.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRAVEL ============ -->
+    <section id="travel" class="surface-ivory grain on-ivory py-20 sm:py-28" aria-labelledby="travel-title">
+      <div class="mx-auto max-w-5xl px-6">
+        <div class="text-center" data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>Travel</p>
+          <h2 id="travel-title" class="section-title mt-3 text-oxblood" data-reveal>Getting to Coral Gables</h2>
+          <div class="mt-6" data-reveal><Divider class="text-gold" /></div>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2" data-reveal-group>
+          {[
+            { code: 'MIA', name: 'Miami International Airport', time: 'About 20–25 minutes from Coral Gables' },
+            { code: 'FLL', name: 'Fort Lauderdale-Hollywood International Airport', time: 'About 45–60 minutes from Coral Gables' },
+          ].map((a) => (
+            <article class="relative rounded-t-[8rem] border border-oxblood/25 bg-[#f8f2e7] px-6 pb-9 pt-12 text-center shadow-[0_20px_40px_-28px_rgba(74,14,26,0.5)]" data-reveal>
+              <div class="pointer-events-none absolute inset-2 rounded-t-[7.5rem] border border-gold/45" aria-hidden="true"></div>
+              <p class="font-display text-5xl font-medium tracking-[0.12em] text-oxblood">{a.code}</p>
+              <h3 class="mt-3 font-display text-xl font-medium text-nightwine">{a.name}</h3>
+              <p class="mt-3 text-nightwine/85">{a.time}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mx-auto mt-8 max-w-2xl rounded-sm border border-dashed border-wine/40 px-6 py-8 text-center" data-reveal>
+          <!-- TODO: Hotel recommendations / room block -->
+          <h3 class="eyebrow text-wine">Where to stay</h3>
+          <p class="script mt-3 text-[2.2rem] text-oxblood">Hotel recommendations coming soon</p>
+          <p class="mt-2 text-nightwine/85">We are still choosing places to recommend. Check back here for updates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DRESS CODE ============ -->
+    <section id="attire" class="surface-champagne grain on-ivory overflow-hidden py-20 sm:py-28" aria-labelledby="attire-title">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <div data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>Dress Code</p>
+          <h2 id="attire-title" class="section-title mt-3 text-oxblood" data-reveal>Formal</h2>
+          <div class="mt-6" data-reveal><Divider /></div>
+          <p class="mx-auto mt-8 max-w-2xl text-lg text-nightwine/90 sm:text-xl" data-reveal>
+            Think suits and ties, long dresses, or elegant cocktail dresses. We kindly ask that guests avoid white and
+            white-adjacent colors, including ivory, cream, champagne, and very light pastels.
+          </p>
+          <p class="mx-auto mt-4 max-w-xl font-display text-lg italic text-wine" data-reveal>
+            Our website may be dressed in ivory, but we kindly ask our guests not to be.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2" data-reveal-group>
+          <div class="rounded-sm border border-gold/60 bg-[#fdfaf4]/85 shadow-[0_20px_40px_-30px_rgba(74,14,26,0.35)] px-5 py-8" data-reveal>
+            <h3 class="eyebrow text-wine">Welcome</h3>
+            <ul class="mt-6 grid grid-cols-3 gap-x-3 gap-y-5">
+              {welcomeSwatches.map((s) => (
+                <li class="flex flex-col items-center gap-2">
+                  <span class="h-14 w-14 rounded-full shadow-[0_0_0_1px_rgba(168,134,74,0.9),0_0_0_4px_rgba(253,250,244,1),0_0_0_5px_rgba(168,134,74,0.5)]" style={`background:${s.color}`} aria-hidden="true"></span>
+                  <span class="text-sm text-oxblood">{s.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-sm border border-gold/60 bg-[#fdfaf4]/85 shadow-[0_20px_40px_-30px_rgba(74,14,26,0.35)] px-5 py-8" data-reveal>
+            <h3 class="eyebrow text-wine">Please avoid</h3>
+            <ul class="mt-6 grid grid-cols-3 gap-x-3 gap-y-5">
+              {avoidSwatches.map((s) => (
+                <li class="flex flex-col items-center gap-2">
+                  <span class="relative h-14 w-14 overflow-hidden rounded-full opacity-90 shadow-[0_0_0_1px_rgba(168,134,74,0.8)]" style={`background:${s.color}`} aria-hidden="true">
+                    <span class="absolute left-1/2 top-1/2 h-[2px] w-[130%] -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-pomegranate"></span>
+                  </span>
+                  <span class="text-sm text-oxblood"><span class="sr-only">Avoid </span>{s.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p class="mx-auto mt-10 max-w-xl text-nightwine/85" data-reveal>
+          Miami evenings in December are usually mild, but you may want a light layer just in case.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="surface-ivory grain on-ivory py-20 sm:py-28" aria-labelledby="faq-title">
+      <div class="mx-auto max-w-3xl px-6">
+        <div class="text-center" data-reveal-group>
+          <p class="eyebrow text-wine" data-reveal>Questions</p>
+          <h2 id="faq-title" class="section-title mt-3 text-oxblood" data-reveal>Frequently Asked</h2>
+          <div class="mt-6" data-reveal><Divider class="text-gold" /></div>
+        </div>
+
+        <div class="mt-12 border-t border-oxblood/20" data-reveal-group>
+          {faq.map((item, i) => (
+            <details open={i === 0} class="faq-item group border-b border-oxblood/20" data-reveal>
+              <summary class="flex min-h-14 items-center justify-between gap-4 py-5 text-left">
+                <h3 class="font-display text-xl font-medium text-oxblood sm:text-2xl">{item.q}</h3>
+                <span class="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold text-wine" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 2v12M2 8h12" /></svg>
+                </span>
+              </summary>
+              <div class="faq-answer pb-6 pr-2 text-nightwine/90 sm:pr-12">
+                {item.answerHtml ? <p set:html={item.answerHtml} /> : <p>{item.a}</p>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGISTRY ============ -->
+    <section id="registry" class="surface-cream grain on-ivory overflow-hidden py-20 sm:py-28" aria-labelledby="registry-title">
+      <div class="candle-glow left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+      <div class="mx-auto max-w-2xl px-6" data-reveal-group>
+        <div class="registry-card relative rounded-t-[14rem] px-6 pb-12 pt-16 text-center sm:px-12" data-reveal>
+          <Sprig variant="grapes" class="mx-auto h-16 w-20 text-gold" />
+          <p class="eyebrow mt-4 text-wine">Registry</p>
+          <h2 id="registry-title" class="section-title mt-3 text-oxblood">Gifts</h2>
+          <p class="mx-auto mt-5 max-w-md text-nightwine/90">
+            Your presence is the best gift, truly! If you would like to celebrate us with a gift, our registry is on
+            Zola, including our Williams Sonoma registry and a honeymoon fund.
+          </p>
+          <a href={REGISTRY_URL} target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-8">
+            View Our Registry<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section id="rsvp" class="surface-ivory grain on-ivory overflow-hidden py-24 sm:py-32" aria-labelledby="rsvp-title">
+      <div class="candle-glow left-1/2 top-[30%] h-[30rem] w-[30rem] -translate-x-1/2" aria-hidden="true"></div>
+      <div class="mx-auto max-w-2xl px-6 text-center" data-reveal-group>
+        <Sprig variant="olive" class="mx-auto h-10 w-36 text-gold" />
+        <p class="eyebrow mt-6 text-wine" data-reveal>Will you join us?</p>
+        <h2 id="rsvp-title" class="script mt-4 text-[3.6rem] text-oxblood sm:text-[5rem]" data-reveal>Kindly Reply</h2>
+        <p class="mt-4 font-display text-2xl text-oxblood" data-reveal>by September 30, 2027</p>
+        <div class="my-8" data-reveal><Divider /></div>
+        <p class="mx-auto max-w-md text-nightwine/90" data-reveal>
+          Our celebration is adults only, and we are able to welcome only the guests named on your invitation. Thank you
+          so much for understanding.
+        </p>
+        <div id="rsvp-app" class="rsvp-card mt-10 text-left" data-reveal data-nojs>
+          <p class="rsvp-banner" data-demo-banner hidden>Preview mode: sample data, nothing is saved</p>
+          <p class="sr-only" role="status" aria-live="polite" data-rsvp-status></p>
+
+          <!-- Step 1: lookup -->
+          <div data-step="lookup">
+            <h3 class="rsvp-step-title" tabindex="-1" data-step-heading>Find your invitation</h3>
+            <p class="rsvp-help">Please enter your first and last name as it appears on your invitation</p>
+            <form class="rsvp-form" data-lookup-form novalidate>
+              <div class="rsvp-name-grid">
+                <div class="rsvp-field">
+                  <label class="rsvp-label" for="rsvp-first">First name</label>
+                  <input id="rsvp-first" name="first" type="text" class="rsvp-input" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="80" required aria-describedby="rsvp-lookup-error" />
+                </div>
+                <div class="rsvp-field">
+                  <label class="rsvp-label" for="rsvp-last">Last name</label>
+                  <input id="rsvp-last" name="last" type="text" class="rsvp-input" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="80" required aria-describedby="rsvp-lookup-error" />
+                </div>
+              </div>
+              <p id="rsvp-lookup-error" class="rsvp-error" data-lookup-error hidden></p>
+              <div class="rsvp-actions">
+                <button type="submit" class="btn btn-gold rsvp-submit" data-lookup-submit>Find my invitation</button>
+              </div>
+            </form>
+            <p class="rsvp-deadline">Kindly reply by {RSVP_DEADLINE}</p>
+          </div>
+
+          <!-- Multiple matches -->
+          <div data-step="choose" hidden>
+            <h3 class="rsvp-step-title" tabindex="-1" data-step-heading>Which invitation is yours?</h3>
+            <p class="rsvp-help">We found more than one invitation with that name. Please choose yours.</p>
+            <ul class="rsvp-choices" data-choose-list></ul>
+            <p class="rsvp-again"><button type="button" class="rsvp-link" data-restart>None of these? Search again</button></p>
+          </div>
+
+          <!-- Not found -->
+          <div data-step="notfound" hidden>
+            <h3 class="rsvp-step-title" tabindex="-1" data-step-heading>Let's try that again</h3>
+            <p class="rsvp-help">We couldn't find your name. Please check the spelling or contact Douglas &amp; Victoria.</p>
+            <div class="rsvp-actions">
+              <button type="button" class="btn btn-gold rsvp-submit" data-restart>Try again</button>
+            </div>
+          </div>
+
+          <!-- Step 2: party form (rendered by src/scripts/rsvp.ts) -->
+          <div data-step="party" hidden data-party-mount></div>
+
+          <!-- Step 3: thank-you -->
+          <div data-step="thanks" hidden data-thanks-mount></div>
+
+          <noscript>
+            <p class="rsvp-help rsvp-noscript">Our RSVP form needs JavaScript. Please enable it, or contact Douglas &amp; Victoria to reply.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="surface-forest border-t border-gold/25 py-12 text-center">
+    <svg viewBox="-64 -16 128 32" class="mx-auto h-6 w-24 text-gold" aria-hidden="true" focusable="false"><Flourish /></svg>
+    <p class="mt-4">
+      <span class="script text-[2.4rem] text-ivory">Victoria &amp; Douglas</span>
+    </p>
+    <p class="eyebrow mt-2 text-gold-light">
+      <span class="sr-only">December 3, 2027</span><span aria-hidden="true">12.03.2027</span>
+    </p>
+    <svg viewBox="-64 -16 128 32" class="mx-auto mt-5 h-6 w-24 rotate-180 text-gold" aria-hidden="true" focusable="false"><Flourish /></svg>
+  </footer>
+</Layout>
+
+<script>
+  import '../scripts/countdown';
+  import '../scripts/motion';
+  import '../scripts/rsvp';
+</script>

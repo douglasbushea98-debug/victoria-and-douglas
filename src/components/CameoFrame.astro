@@ -1,0 +1,50 @@
+---
+// Ornate oval "cameo" frame, like a lace Save-the-Date card. Image goes in the default slot.
+import Flourish from './Flourish.astro';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+
+const cx = 210;
+const cy = 260;
+const beads = Array.from({ length: 64 }, (_, i) => {
+  const t = (i / 64) * Math.PI * 2;
+  return { x: +(cx + 187 * Math.cos(t)).toFixed(2), y: +(cy + 237 * Math.sin(t)).toFixed(2), big: i % 4 === 0 };
+});
+// Scalloped lace edge: small arcs around an outer ellipse
+const scallops = (() => {
+  const n = 56;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const t0 = (i / n) * Math.PI * 2;
+    const t1 = ((i + 1) / n) * Math.PI * 2;
+    const x0 = cx + 196 * Math.cos(t0), y0 = cy + 246 * Math.sin(t0);
+    const x1 = cx + 196 * Math.cos(t1), y1 = cy + 246 * Math.sin(t1);
+    const tm = (t0 + t1) / 2;
+    const xm = cx + 206 * Math.cos(tm), ym = cy + 256 * Math.sin(tm);
+    d += `${i === 0 ? `M${x0.toFixed(2)} ${y0.toFixed(2)}` : ''} Q${xm.toFixed(2)} ${ym.toFixed(2)} ${x1.toFixed(2)} ${y1.toFixed(2)} `;
+  }
+  return d.trim();
+})();
+---
+<div class:list={['relative mx-auto aspect-[420/520] w-full', cls]}>
+  <div class="absolute overflow-hidden rounded-[50%] bg-champagne" style="left:14.2857%;top:11.5385%;width:71.4286%;height:76.9231%;">
+    <slot />
+    <div class="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_40px_rgba(74,14,26,0.25)]"></div>
+  </div>
+  <svg viewBox="0 0 420 520" class="pointer-events-none absolute inset-0 h-full w-full text-gold" aria-hidden="true" focusable="false">
+    <ellipse cx={cx} cy={cy} rx="152" ry="202" fill="none" stroke="currentColor" stroke-width="2" />
+    <ellipse cx={cx} cy={cy} rx="160" ry="210" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.8" />
+    <ellipse cx={cx} cy={cy} rx="172" ry="222" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="1 5" stroke-linecap="round" />
+    <ellipse cx={cx} cy={cy} rx="180" ry="230" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.9" />
+    {beads.map((b) => <circle cx={b.x} cy={b.y} r={b.big ? 2.2 : 1.1} fill="currentColor" />)}
+    <path d={scallops} fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.75" />
+    <g class="text-gold">
+      <Flourish x={cx} y={16} scale={1.05} />
+      <Flourish x={cx} y={504} scale={1.05} rotate={180} />
+      <Flourish x={22} y={cy} scale={0.55} rotate={90} />
+      <Flourish x={398} y={cy} scale={0.55} rotate={-90} />
+    </g>
+  </svg>
+</div>

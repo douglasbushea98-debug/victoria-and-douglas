@@ -1,0 +1,43 @@
+---
+// Simple line illustration of an arched Mediterranean Revival facade with a red tile roof.
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const tiles = Array.from({ length: 23 }, (_, i) => {
+  const x = 38 + i * 14;
+  const yTop = x <= 200 ? 92 - ((x - 28) * 52) / 172 : 92 - ((372 - x) * 52) / 172;
+  return { x, yTop: +yTop.toFixed(2) };
+});
+---
+<svg class={cls} viewBox="0 0 400 240" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <!-- roof -->
+  <path d="M28 92 L200 40 L372 92 Z" stroke="#b5604a" stroke-width="1.4" />
+  {tiles.map((t) => <path d={`M${t.x} ${t.yTop + 2} L${t.x} 92`} stroke="#b5604a" stroke-width="0.7" opacity="0.8" />)}
+  <path d="M28 92 Q35 98 42 92 Q49 98 56 92 Q63 98 70 92 Q77 98 84 92 Q91 98 98 92 Q105 98 112 92 Q119 98 126 92 Q133 98 140 92 Q147 98 154 92 Q161 98 168 92 Q175 98 182 92 Q189 98 196 92 Q203 98 210 92 Q217 98 224 92 Q231 98 238 92 Q245 98 252 92 Q259 98 266 92 Q273 98 280 92 Q287 98 294 92 Q301 98 308 92 Q315 98 322 92 Q329 98 336 92 Q343 98 350 92 Q357 98 364 92 Q368 96 372 92" stroke="#b5604a" stroke-width="0.9" />
+  <g stroke="currentColor" stroke-width="1.2">
+    <!-- walls -->
+    <path d="M44 98 L44 214 L356 214 L356 98" />
+    <path d="M20 214 L380 214" />
+    <!-- central arched doorway -->
+    <path d="M176 214 L176 150 A24 24 0 0 1 224 150 L224 214" />
+    <path d="M184 214 L184 152 A16 16 0 0 1 216 152 L216 214" stroke-width="0.7" />
+    <path d="M200 136 L200 214" stroke-width="0.6" />
+    <!-- arcade arches -->
+    <path d="M70 214 L70 160 A18 18 0 0 1 106 160 L106 214" />
+    <path d="M118 214 L118 160 A18 18 0 0 1 154 160 L154 214" />
+    <path d="M246 214 L246 160 A18 18 0 0 1 282 160 L282 214" />
+    <path d="M294 214 L294 160 A18 18 0 0 1 330 160 L330 214" />
+    <!-- upper windows -->
+    <path d="M80 128 L80 116 A8 8 0 0 1 96 116 L96 128 Z" stroke-width="0.9" />
+    <path d="M128 128 L128 116 A8 8 0 0 1 144 116 L144 128 Z" stroke-width="0.9" />
+    <path d="M256 128 L256 116 A8 8 0 0 1 272 116 L272 128 Z" stroke-width="0.9" />
+    <path d="M304 128 L304 116 A8 8 0 0 1 320 116 L320 128 Z" stroke-width="0.9" />
+    <!-- rose window -->
+    <circle cx="200" cy="112" r="10" stroke-width="0.9" />
+    <circle cx="200" cy="112" r="4" stroke-width="0.7" />
+    <!-- potted palms -->
+    <path d="M30 214 L30 176 M30 176 C22 168 14 170 10 174 M30 176 C38 168 46 170 50 174 M30 176 C26 166 20 162 14 162 M30 176 C34 166 40 162 46 162" stroke-width="0.9" />
+    <path d="M370 214 L370 176 M370 176 C362 168 354 170 350 174 M370 176 C378 168 386 170 390 174 M370 176 C366 166 360 162 354 162 M370 176 C374 166 380 162 386 162" stroke-width="0.9" />
+  </g>
+</svg>

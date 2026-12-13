@@ -1,0 +1,8 @@
+First Name,Last Name,Email,Phone,Address,City,State,Zip,Household,Invited,Notes
+Alex,Sample,alex@example.com,555-0100,"1 Sample Street, Apt 2",Springfield,FL,00001,The Sample Household,Yes,
+Jordan,Sample,,,"1 Sample Street, Apt 2",Springfield,FL,00001,The Sample Household,Yes,"Prefers ""JJ"""
+Taylor,Example,taylor@example.com,555-0101,2 Example Ave,Springfield,FL,00002,Taylor Example,Yes,
+Casey,Placeholder,,,3 Fake Road,Springfield,FL,00003,Placeholder Family,Yes,
+Morgan,Placeholder,,,3 Fake Road,Springfield,FL,00003,Placeholder Family,Yes,
+Riley,,,,4 Demo Lane,Springfield,FL,00004,Riley,Yes,Last name missing on purpose
+Jamie,Notinvited,,,5 Test Court,Springfield,FL,00005,Notinvited,No,
